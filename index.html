@@ -104,50 +104,57 @@
                 </div>
             </header>
 
-        <!-- เครื่องมือบันทึกข้อมูลสำหรับสมาชิก -->
-        <section id="field-tools" class="field-tools" hidden>
-            <div class="field-tools-heading">
-                <div><h2>แบบบันทึกข้อมูลภาคสนาม</h2><p>ข้อมูลจะถูกบันทึกลงฐานข้อมูลกลาง เพื่อให้ทีมงานใช้ร่วมกัน</p></div>
-                <span class="member-pill">สมาชิกทีมสำรวจ</span>
-            </div>
-            <form id="record-form" class="record-form">
-                <div class="form-grid">
-                    <label>หมวดข้อมูล
-                        <select id="record-category" required>
-                            <option value="community">ข้อมูลชุมชน</option>
-                            <option value="economy">เศรษฐกิจและอาชีพ</option>
-                            <option value="population">ข้อมูลประชากร</option>
-                            <option value="social">ทุนทางสังคมและภูมิปัญญา</option>
-                            <option value="disaster">ภัยพิบัติและความพร้อม</option>
-                            <option value="analysis">ผลการวิเคราะห์ GIS</option>
-                            <option value="gallery">คลังข้อมูล</option>
-                            <option value="about">เกี่ยวกับโครงการ</option>
-                        </select>
-                    </label>
-                    <label>ชื่อหัวข้อ / ชื่อรายการ
-                        <input id="record-title" type="text" placeholder="เช่น ประวัติหมู่บ้าน / จุดรวมกลุ่มชุมชน" required>
-                    </label>
-                    <label class="full-width">รายละเอียดข้อมูล
-                        <textarea id="record-description" rows="4" placeholder="บันทึกข้อมูลที่ได้จากการสัมภาษณ์หรือสังเกตการณ์"></textarea>
-                    </label>
-                    <label>สถานที่ / ชื่อจุด
-                        <input id="record-location" type="text" placeholder="เช่น ศาลาประชาคม">
-                    </label>
-                    <label>วันที่สำรวจ
-                        <input id="record-date" type="date">
-                    </label>
-                    <label>ละติจูด (Latitude)
-                        <input id="record-lat" type="number" step="any" placeholder="เช่น 19.XXXX">
-                    </label>
-                    <label>ลองจิจูด (Longitude)
-                        <input id="record-lng" type="number" step="any" placeholder="เช่น 99.XXXX">
-                    </label>
+            <!-- เครื่องมือบันทึกข้อมูลสำหรับสมาชิก -->
+            <section id="field-tools" class="field-tools" hidden>
+                <div class="field-tools-heading">
+                    <div>
+                        <h2>แบบบันทึกข้อมูลภาคสนาม</h2>
+                        <p>ข้อมูลจะถูกบันทึกลงฐานข้อมูลกลาง เพื่อให้ทีมงานใช้ร่วมกัน</p>
+                    </div>
+                    <span class="member-pill">สมาชิกทีมสำรวจ</span>
                 </div>
-                <label class="publish-check"><input id="record-published" type="checkbox"> เผยแพร่ข้อมูลให้ผู้เข้าชมเว็บไซต์เห็น</label>
-                <div class="form-actions"><button type="submit" class="save-button">บันทึกข้อมูล</button><button type="reset" class="cancel-button">ล้างแบบฟอร์ม</button></div>
-                <p id="record-message" role="status"></p>
-            </form>
-        </section>
+                <form id="record-form" class="record-form">
+                    <div class="form-grid">
+                        <label>หมวดข้อมูล
+                            <select id="record-category" required>
+                                <option value="community">ข้อมูลชุมชน</option>
+                                <option value="economy">เศรษฐกิจและอาชีพ</option>
+                                <option value="population">ข้อมูลประชากร</option>
+                                <option value="social">ทุนทางสังคมและภูมิปัญญา</option>
+                                <option value="disaster">ภัยพิบัติและความพร้อม</option>
+                                <option value="analysis">ผลการวิเคราะห์ GIS</option>
+                                <option value="gallery">คลังข้อมูล</option>
+                                <option value="about">เกี่ยวกับโครงการ</option>
+                            </select>
+                        </label>
+                        <label>ชื่อหัวข้อ / ชื่อรายการ
+                            <input id="record-title" type="text" placeholder="เช่น ประวัติหมู่บ้าน / จุดรวมกลุ่มชุมชน"
+                                required>
+                        </label>
+                        <label class="full-width">รายละเอียดข้อมูล
+                            <textarea id="record-description" rows="4"
+                                placeholder="บันทึกข้อมูลที่ได้จากการสัมภาษณ์หรือสังเกตการณ์"></textarea>
+                        </label>
+                        <label>สถานที่ / ชื่อจุด
+                            <input id="record-location" type="text" placeholder="เช่น ศาลาประชาคม">
+                        </label>
+                        <label>วันที่สำรวจ
+                            <input id="record-date" type="date">
+                        </label>
+                        <label>ละติจูด (Latitude)
+                            <input id="record-lat" type="number" step="any" placeholder="เช่น 19.XXXX">
+                        </label>
+                        <label>ลองจิจูด (Longitude)
+                            <input id="record-lng" type="number" step="any" placeholder="เช่น 99.XXXX">
+                        </label>
+                    </div>
+                    <label class="publish-check"><input id="record-published" type="checkbox">
+                        เผยแพร่ข้อมูลให้ผู้เข้าชมเว็บไซต์เห็น</label>
+                    <div class="form-actions"><button type="submit" class="save-button">บันทึกข้อมูล</button><button
+                            type="reset" class="cancel-button">ล้างแบบฟอร์ม</button></div>
+                    <p id="record-message" role="status"></p>
+                </form>
+            </section>
 
             <!-- หน้าแรก -->
             <section class="page active" id="home">
@@ -238,7 +245,9 @@
                 <div class="content-card">
                     <h2>ข้อมูลชุมชน</h2>
                     <p>รวบรวมประวัติความเป็นมา วิถีชีวิต วัฒนธรรม และลักษณะทั่วไปของบ้านหัวนา</p>
-                    <div class="records-list" data-record-list="community"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="community">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -246,7 +255,9 @@
                 <div class="content-card">
                     <h2>เศรษฐกิจและอาชีพ</h2>
                     <p>ข้อมูลอาชีพ พืชเศรษฐกิจ ผลผลิต ต้นทุน และช่องทางการตลาด</p>
-                    <div class="records-list" data-record-list="economy"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="economy">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -254,7 +265,9 @@
                 <div class="content-card">
                     <h2>ข้อมูลประชากร</h2>
                     <p>ข้อมูลจำนวนประชากร จำนวนครัวเรือน และโครงสร้างประชากรทั่วไป</p>
-                    <div class="records-list" data-record-list="population"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="population">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -262,7 +275,9 @@
                 <div class="content-card">
                     <h2>ทุนทางสังคมและภูมิปัญญา</h2>
                     <p>ข้อมูลกลุ่มอาชีพ ทักษะแรงงาน เครือข่าย และภูมิปัญญาท้องถิ่น</p>
-                    <div class="records-list" data-record-list="social"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="social">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -270,7 +285,9 @@
                 <div class="content-card">
                     <h2>ภัยพิบัติและความพร้อม</h2>
                     <p>ข้อมูลประวัติภัยพิบัติ จุดเสี่ยง จุดอพยพ และการเตรียมรับมือ</p>
-                    <div class="records-list" data-record-list="disaster"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="disaster">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -278,7 +295,8 @@
                 <div class="content-card">
                     <h2>แผนที่ชุมชน</h2>
                     <p>ระบบแผนที่สำหรับแสดงข้อมูลเชิงพื้นที่ของบ้านหัวนา</p>
-                    <div id="community-map" class="community-map"></div><div id="map-record-list" class="records-list"></div>
+                    <div id="community-map" class="community-map"></div>
+                    <div id="map-record-list" class="records-list"></div>
                 </div>
             </section>
 
@@ -286,7 +304,9 @@
                 <div class="content-card">
                     <h2>ผลการวิเคราะห์ GIS</h2>
                     <p>นำเสนอผลการวิเคราะห์เชิงพื้นที่และแผนที่เฉพาะเรื่อง</p>
-                    <div class="records-list" data-record-list="analysis"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="analysis">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -294,7 +314,9 @@
                 <div class="content-card">
                     <h2>คลังข้อมูล</h2>
                     <p>รวบรวมภาพถ่ายภาคสนาม เอกสาร และรายงานโครงการ</p>
-                    <div class="records-list" data-record-list="gallery"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="gallery">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -302,7 +324,9 @@
                 <div class="content-card">
                     <h2>เกี่ยวกับโครงการ</h2>
                     <p>การศึกษาข้อมูลชุมชนและภูมิศาสตร์ บ้านหัวนา</p>
-                    <div class="records-list" data-record-list="about"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                    <div class="records-list" data-record-list="about">
+                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
+                    </div>
                 </div>
             </section>
 
@@ -322,17 +346,16 @@
             <h2>เข้าสู่ระบบบ้านหัวนา</h2>
             <p>สำหรับสมาชิกทีมสำรวจและจัดการข้อมูลชุมชน</p>
 
+
             <form id="login-form">
                 <label for="login-email">อีเมล</label>
-                <input type="email" id="login-email" placeholder="กรอกอีเมล" required>
+                <input type="email" id="login-email" placeholder="กรอกอีเมลของคุณ" required>
 
-                <label for="login-password">รหัสผ่าน</label>
-                <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" required>
-
-                <button type="submit">เข้าสู่ระบบ</button>
+                <button type="submit">ส่งลิงก์เข้าสู่ระบบ</button>
 
                 <p id="login-message" role="status"></p>
             </form>
+
         </div>
     </div>
 
