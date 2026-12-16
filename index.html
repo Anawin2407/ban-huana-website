@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บ้านหัวนา | ระบบข้อมูลชุมชนและภูมิศาสตร์</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+
+    <div class="layout">
+
+        <!-- เมนูด้านข้าง -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🏔️</div>
+                <div>
+                    <h2>บ้านหัวนา</h2>
+                    <p>ระบบข้อมูลชุมชน</p>
+                </div>
+            </div>
+
+            <div class="menu-label">เมนูหลัก</div>
+
+            <nav class="menu">
+                <button class="menu-item active" data-page="home">
+                    🏠 <span>หน้าแรก</span>
+                </button>
+
+                <button class="menu-item" data-page="community">
+                    🏡 <span>ข้อมูลชุมชน</span>
+                </button>
+
+                <button class="menu-item" data-page="economy">
+                    🌱 <span>เศรษฐกิจและอาชีพ</span>
+                </button>
+
+                <button class="menu-item" data-page="population">
+                    👥 <span>ข้อมูลประชากร</span>
+                </button>
+
+                <button class="menu-item" data-page="social">
+                    🤝 <span>ทุนทางสังคมและภูมิปัญญา</span>
+                </button>
+
+                <button class="menu-item" data-page="disaster">
+                    🛡️ <span>ภัยพิบัติและความพร้อม</span>
+                </button>
+
+                <button class="menu-item" data-page="map">
+                    🗺️ <span>แผนที่ชุมชน</span>
+                </button>
+
+                <button class="menu-item" data-page="analysis">
+                    📊 <span>ผลการวิเคราะห์ GIS</span>
+                </button>
+
+                <button class="menu-item" data-page="gallery">
+                    🖼️ <span>คลังข้อมูล</span>
+                </button>
+
+                <button class="menu-item" data-page="about">
+                    ℹ️ <span>เกี่ยวกับโครงการ</span>
+                </button>
+            </nav>
+
+            <!-- ปุ่มเข้าสู่ระบบ -->
+            <div class="sidebar-login">
+                <button id="open-login" class="login-button">
+                    🔐 เข้าสู่ระบบสมาชิก
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                โครงการศึกษาข้อมูลชุมชน<br>
+                บ้านหัวนา อำเภอฝาง
+            </div>
+
+        </aside>
+
+        <!-- พื้นที่แสดงเนื้อหา -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">หน้าแรก / <span id="breadcrumb">ภาพรวม</span></p>
+                    <h3 id="page-heading">ยินดีต้อนรับสู่บ้านหัวนา</h3>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="session-status">โหมดผู้เข้าชม</span>
+                    <button id="logout-button" class="logout-button" hidden>ออกจากระบบ</button>
+                </div>
+            </header>
+
+        <!-- เครื่องมือบันทึกข้อมูลสำหรับสมาชิก -->
+        <section id="field-tools" class="field-tools" hidden>
+            <div class="field-tools-heading">
+                <div><h2>แบบบันทึกข้อมูลภาคสนาม</h2><p>ข้อมูลจะถูกบันทึกลงฐานข้อมูลกลาง เพื่อให้ทีมงานใช้ร่วมกัน</p></div>
+                <span class="member-pill">สมาชิกทีมสำรวจ</span>
+            </div>
+            <form id="record-form" class="record-form">
+                <div class="form-grid">
+                    <label>หมวดข้อมูล
+                        <select id="record-category" required>
+                            <option value="community">ข้อมูลชุมชน</option>
+                            <option value="economy">เศรษฐกิจและอาชีพ</option>
+                            <option value="population">ข้อมูลประชากร</option>
+                            <option value="social">ทุนทางสังคมและภูมิปัญญา</option>
+                            <option value="disaster">ภัยพิบัติและความพร้อม</option>
+                            <option value="analysis">ผลการวิเคราะห์ GIS</option>
+                            <option value="gallery">คลังข้อมูล</option>
+                            <option value="about">เกี่ยวกับโครงการ</option>
+                        </select>
+                    </label>
+                    <label>ชื่อหัวข้อ / ชื่อรายการ
+                        <input id="record-title" type="text" placeholder="เช่น ประวัติหมู่บ้าน / จุดรวมกลุ่มชุมชน" required>
+                    </label>
+                    <label class="full-width">รายละเอียดข้อมูล
+                        <textarea id="record-description" rows="4" placeholder="บันทึกข้อมูลที่ได้จากการสัมภาษณ์หรือสังเกตการณ์"></textarea>
+                    </label>
+                    <label>สถานที่ / ชื่อจุด
+                        <input id="record-location" type="text" placeholder="เช่น ศาลาประชาคม">
+                    </label>
+                    <label>วันที่สำรวจ
+                        <input id="record-date" type="date">
+                    </label>
+                    <label>ละติจูด (Latitude)
+                        <input id="record-lat" type="number" step="any" placeholder="เช่น 19.XXXX">
+                    </label>
+                    <label>ลองจิจูด (Longitude)
+                        <input id="record-lng" type="number" step="any" placeholder="เช่น 99.XXXX">
+                    </label>
+                </div>
+                <label class="publish-check"><input id="record-published" type="checkbox"> เผยแพร่ข้อมูลให้ผู้เข้าชมเว็บไซต์เห็น</label>
+                <div class="form-actions"><button type="submit" class="save-button">บันทึกข้อมูล</button><button type="reset" class="cancel-button">ล้างแบบฟอร์ม</button></div>
+                <p id="record-message" role="status"></p>
+            </form>
+        </section>
+
+            <!-- หน้าแรก -->
+            <section class="page active" id="home">
+
+                <div class="hero">
+                    <div class="hero-text">
+                        <p class="hero-small">COMMUNITY & GEOGRAPHIC INFORMATION</p>
+
+                        <h1>บ้านหัวนา</h1>
+
+                        <h2>ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</h2>
+
+                        <p>
+                            แหล่งรวบรวมข้อมูลชุมชน ภูมิศาสตร์
+                            เศรษฐกิจ และวิถีชีวิต
+                            เพื่อการเรียนรู้และพัฒนาชุมชนอย่างยั่งยืน
+                        </p>
+
+                        <button class="primary-btn" data-goto="map">
+                            สำรวจแผนที่ชุมชน →
+                        </button>
+
+                        <button class="outline-btn" data-goto="community">
+                            รู้จักบ้านหัวนา
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>สำรวจข้อมูลชุมชน</h2>
+                    <p>เลือกหมวดหมู่ที่ต้องการศึกษา</p>
+                </div>
+
+                <div class="category-grid">
+
+                    <div class="category-card" data-goto="community">
+                        <div class="card-icon">🏡</div>
+                        <h3>ข้อมูลชุมชน</h3>
+                        <p>ประวัติและวิถีชีวิต</p>
+                    </div>
+
+                    <div class="category-card" data-goto="economy">
+                        <div class="card-icon">🌱</div>
+                        <h3>เศรษฐกิจและอาชีพ</h3>
+                        <p>อาชีพและการดำรงชีพ</p>
+                    </div>
+
+                    <div class="category-card" data-goto="population">
+                        <div class="card-icon">👥</div>
+                        <h3>ข้อมูลประชากร</h3>
+                        <p>โครงสร้างประชากร</p>
+                    </div>
+
+                    <div class="category-card" data-goto="social">
+                        <div class="card-icon">🤝</div>
+                        <h3>ทุนทางสังคม</h3>
+                        <p>กลุ่มอาชีพและภูมิปัญญา</p>
+                    </div>
+
+                    <div class="category-card" data-goto="disaster">
+                        <div class="card-icon">🛡️</div>
+                        <h3>ภัยพิบัติ</h3>
+                        <p>ความเสี่ยงและการเตรียมพร้อม</p>
+                    </div>
+
+                    <div class="category-card" data-goto="map">
+                        <div class="card-icon">🗺️</div>
+                        <h3>แผนที่ชุมชน</h3>
+                        <p>สำรวจข้อมูลเชิงพื้นที่</p>
+                    </div>
+
+                </div>
+
+                <div class="notice">
+                    <h3>เกี่ยวกับเว็บไซต์</h3>
+                    <p>
+                        เว็บไซต์นี้จัดทำขึ้นเพื่อรวบรวมข้อมูลพื้นฐาน
+                        ข้อมูลเชิงพื้นที่ และข้อมูลด้านต่าง ๆ
+                        ของชุมชนบ้านหัวนา
+                        โดยข้อมูลจะได้รับการเพิ่มเติมจากการสำรวจภาคสนาม
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- หน้าข้อมูลแต่ละหมวด -->
+            <section class="page" id="community">
+                <div class="content-card">
+                    <h2>ข้อมูลชุมชน</h2>
+                    <p>รวบรวมประวัติความเป็นมา วิถีชีวิต วัฒนธรรม และลักษณะทั่วไปของบ้านหัวนา</p>
+                    <div class="records-list" data-record-list="community"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="economy">
+                <div class="content-card">
+                    <h2>เศรษฐกิจและอาชีพ</h2>
+                    <p>ข้อมูลอาชีพ พืชเศรษฐกิจ ผลผลิต ต้นทุน และช่องทางการตลาด</p>
+                    <div class="records-list" data-record-list="economy"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="population">
+                <div class="content-card">
+                    <h2>ข้อมูลประชากร</h2>
+                    <p>ข้อมูลจำนวนประชากร จำนวนครัวเรือน และโครงสร้างประชากรทั่วไป</p>
+                    <div class="records-list" data-record-list="population"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="social">
+                <div class="content-card">
+                    <h2>ทุนทางสังคมและภูมิปัญญา</h2>
+                    <p>ข้อมูลกลุ่มอาชีพ ทักษะแรงงาน เครือข่าย และภูมิปัญญาท้องถิ่น</p>
+                    <div class="records-list" data-record-list="social"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="disaster">
+                <div class="content-card">
+                    <h2>ภัยพิบัติและความพร้อม</h2>
+                    <p>ข้อมูลประวัติภัยพิบัติ จุดเสี่ยง จุดอพยพ และการเตรียมรับมือ</p>
+                    <div class="records-list" data-record-list="disaster"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="map">
+                <div class="content-card">
+                    <h2>แผนที่ชุมชน</h2>
+                    <p>ระบบแผนที่สำหรับแสดงข้อมูลเชิงพื้นที่ของบ้านหัวนา</p>
+                    <div id="community-map" class="community-map"></div><div id="map-record-list" class="records-list"></div>
+                </div>
+            </section>
+
+            <section class="page" id="analysis">
+                <div class="content-card">
+                    <h2>ผลการวิเคราะห์ GIS</h2>
+                    <p>นำเสนอผลการวิเคราะห์เชิงพื้นที่และแผนที่เฉพาะเรื่อง</p>
+                    <div class="records-list" data-record-list="analysis"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="gallery">
+                <div class="content-card">
+                    <h2>คลังข้อมูล</h2>
+                    <p>รวบรวมภาพถ่ายภาคสนาม เอกสาร และรายงานโครงการ</p>
+                    <div class="records-list" data-record-list="gallery"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <section class="page" id="about">
+                <div class="content-card">
+                    <h2>เกี่ยวกับโครงการ</h2>
+                    <p>การศึกษาข้อมูลชุมชนและภูมิศาสตร์ บ้านหัวนา</p>
+                    <div class="records-list" data-record-list="about"><p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p></div>
+                </div>
+            </section>
+
+            <footer>
+                <p>บ้านหัวนา | ระบบข้อมูลชุมชนและภูมิศาสตร์</p>
+                <p>ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- หน้าต่างเข้าสู่ระบบ -->
+    <div id="auth-panel" class="auth-panel" hidden>
+        <div class="auth-card">
+            <h2>เข้าสู่ระบบบ้านหัวนา</h2>
+            <p>สำหรับสมาชิกทีมสำรวจและจัดการข้อมูลชุมชน</p>
+
+            <form id="login-form">
+                <label for="login-email">อีเมล</label>
+                <input type="email" id="login-email" placeholder="กรอกอีเมล" required>
+
+                <label for="login-password">รหัสผ่าน</label>
+                <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" required>
+
+                <button type="submit">เข้าสู่ระบบ</button>
+
+                <p id="login-message" role="status"></p>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
