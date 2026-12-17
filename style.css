@@ -615,4 +615,28 @@ footer p { margin: 2px 0; font-size: 10px; }
         min-width: 0 !important;
     }
 }
+/* ปรับเนื้อหา Canvas ในหน้าผู้เข้าชม */
+.record-description .design-text {
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+    padding: 10px 14px !important;
+    text-align: left;
+}
 
+.record-description .design-stage {
+    gap: 10px !important;
+}
+
+.record-card {
+    padding: 26px !important;
+}
+
+.record-card h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.record-description {
+    font-size: 14px;
+    line-height: 1.9;
+}
