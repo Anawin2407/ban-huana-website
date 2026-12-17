@@ -1392,3 +1392,18 @@ designStage.addEventListener("click", function (event) {
     selectDesignItem(item);
   }
 });
+
+/* เปิดภาพประกอบและภาพในคลังภาพแบบขยาย โดยไม่รบกวนระบบแสดงภาพเดิม */
+document.addEventListener("click", (event) => {
+  const image = event.target.closest(".editorial-card img, .static-gallery img, .village-photo img");
+  if (!image) return;
+  const overlay = document.createElement("div");
+  overlay.className = "lightbox";
+  const close = document.createElement("button");
+  close.type = "button"; close.setAttribute("aria-label", "ปิดภาพ"); close.textContent = "×";
+  const enlarged = document.createElement("img");
+  enlarged.src = image.src; enlarged.alt = image.alt || "ภาพประกอบชุมชนบ้านหัวนา";
+  overlay.append(close, enlarged);
+  overlay.addEventListener("click", () => overlay.remove());
+  document.body.appendChild(overlay);
+});
