@@ -1,369 +1,138 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>บ้านหัวนา | ระบบข้อมูลชุมชนและภูมิศาสตร์</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f31">
+<meta name="description" content="ฐานข้อมูลชุมชนบ้านหัวนา หมู่ที่ 6 ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่">
+<title>บ้านหัวนา | Community Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="layout">
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">🏔️</div>
-                <div>
-                    <h2>บ้านหัวนา</h2>
-                    <p>ระบบข้อมูลชุมชน</p>
-                </div>
-            </div>
-            <div class="menu-label">เมนูหลัก</div>
-            <nav class="menu">
-                <button class="menu-item active" data-page="home">🏠 <span>หน้าแรก</span></button>
-                <button class="menu-item" data-page="community">
-                    👥 <span>ประชากรและกลุ่มประชากรเฉพาะ</span>
-                </button>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home" aria-label="บ้านหัวนา หน้าแรก"><span class="brand-mark">ฮ</span><span><b>บ้านหัวนา</b><small>COMMUNITY ATLAS</small></span></a>
+  <div class="side-label">สำรวจชุมชน</div>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <button class="nav-link active" data-page="home"><i>⌂</i> ภาพรวมชุมชน</button>
+    <button class="nav-link" data-page="community"><i>♧</i> ประชากร</button>
+    <button class="nav-link" data-page="economy"><i>◉</i> เศรษฐกิจและอาชีพ</button>
+    <button class="nav-link" data-page="life"><i>❋</i> สังคมและวิถีชีวิต</button>
+    <button class="nav-link" data-page="culture"><i>✳</i> วัฒนธรรมและชาติพันธุ์</button>
+    <button class="nav-link" data-page="nature"><i>⌁</i> ทรัพยากรธรรมชาติ</button>
+    <button class="nav-link" data-page="map"><i>⌖</i> แผนที่ชุมชน</button>
+    <button class="nav-link" data-page="gis"><i>▦</i> การวิเคราะห์เชิงพื้นที่</button>
+    <button class="nav-link" data-page="gallery"><i>▧</i> คลังภาพ</button>
+    <button class="nav-link" data-page="about"><i>ⓘ</i> เกี่ยวกับโครงการ</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="live-dot"></span> ฐานข้อมูลเพื่อการเรียนรู้และพัฒนาชุมชน<div class="side-foot">บ้านหัวนา · หมู่ที่ 6<br>ตำบลม่อนปิ่น อำเภอฝาง</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button><div class="crumb">เชียงใหม่ <span>/</span> ฝาง <span>/</span> <b id="crumbText">ภาพรวมชุมชน</b></div><div class="top-actions"><span class="top-tag">COMMUNITY & GEOGRAPHY</span></div></header>
 
-                <button class="menu-item" data-page="economy">
-                    🌱 <span>เศรษฐกิจและอาชีพ</span>
-                </button>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow light">COMMUNITY • CULTURE • LANDSCAPE</div><h1>บ้านหัวนา<span>.</span></h1><h2>ชุมชนท่ามกลางภูเขา<br>เรื่องราวที่เชื่อมโยงผู้คนและผืนดิน</h2><p>ระบบข้อมูลชุมชนเพื่อการวางแผนการดำรงชีพและการพัฒนา<br>หมู่ที่ 6 ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</p><button class="hero-button" data-goto="community">เริ่มสำรวจชุมชน <b>↗</b></button></div>
+    <div class="hero-caption">BAN HUA NA · FANG · CHIANG MAI</div>
+  </div>
+  <div class="intro-row"><div><div class="eyebrow">A PLACE TO KNOW</div><h2 class="section-title">รู้จักบ้านหัวนา</h2></div><p>ทำความเข้าใจพื้นที่ผ่านข้อมูลประชากร เศรษฐกิจ สังคม วัฒนธรรม และทรัพยากรธรรมชาติ เพื่อมองเห็นศักยภาพและประเด็นที่ชุมชนให้ความสำคัญ</p></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">♙</span><small>ประชากรรวม</small><strong>1,162</strong><em>คน</em><div class="stat-line"><span style="width:78%"></span></div></article>
+    <article class="stat-card"><span class="stat-icon">⌂</span><small>จำนวนครัวเรือน</small><strong>424</strong><em>ครัวเรือน</em><div class="stat-line"><span style="width:58%"></span></div></article>
+    <article class="stat-card"><span class="stat-icon">♧</span><small>พื้นที่ชุมชนโดยประมาณ</small><strong>1,400</strong><em>ไร่</em><div class="stat-line"><span style="width:88%"></span></div></article>
+    <article class="stat-card"><span class="stat-icon">♧</span><small>พื้นที่ป่าชุมชนโดยประมาณ</small><strong>1,000</strong><em>ไร่</em><div class="stat-line"><span style="width:70%"></span></div></article>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-photo"><img src="assets/IMG_7608.jpeg" alt="ภูมิทัศน์บ้านหัวนา"><div><small>LANDSCAPE</small><h3>ภูมิทัศน์และธรรมชาติ</h3><button data-goto="nature">สำรวจพื้นที่ ↗</button></div></article>
+    <article class="feature-photo"><img src="assets/IMG_7615.jpeg" alt="ผู้คนและวัฒนธรรม"><div><small>PEOPLE & CULTURE</small><h3>ผู้คนและอัตลักษณ์</h3><button data-goto="culture">เรียนรู้วัฒนธรรม ↗</button></div></article>
+    <article class="feature-photo"><img src="assets/IMG_7611.jpeg" alt="วิถีชีวิตชุมชน"><div><small>DAILY LIFE</small><h3>วิถีชีวิตในชุมชน</h3><button data-goto="life">ดูเรื่องราว ↗</button></div></article>
+  </div>
+  <div class="split-callout"><div><div class="eyebrow">EXPLORE THE PLACE</div><h2>พื้นที่หนึ่งแห่ง<br>มีเรื่องราวมากกว่าที่เห็น</h2><p>เชื่อมโยงข้อมูลกับตำแหน่งจริง เพื่อทำความเข้าใจความสัมพันธ์ระหว่างผู้คน กิจกรรม และสิ่งแวดล้อม</p><button class="dark-button" data-goto="map">เปิดแผนที่ชุมชน ↗</button></div><img src="assets/IMG_7606.jpeg" alt="ภาพพื้นที่และภูมิทัศน์ในชุมชน"></div>
+  <p class="source-note">ข้อมูลประชากรอ้างอิงสถิติทางการทะเบียน กรมการปกครอง พ.ศ. 2569 ตาม E-book บ้านหัวนา</p>
+</section>
 
-                <button class="menu-item" data-page="population">
-                    🤝 <span>สังคมและวิถีชีวิต</span>
-                </button>
+<section class="page" id="community">
+  <div class="page-hero"><div class="eyebrow">PEOPLE • HOUSEHOLDS • DEMOGRAPHY</div><h1>ประชากรของบ้านหัวนา</h1><p>ภาพรวมโครงสร้างประชากรและครัวเรือนของชุมชน</p></div>
+  <div class="stats-grid compact"><article class="stat-card"><small>ประชากรทั้งหมด</small><strong>1,162</strong><em>คน</em></article><article class="stat-card"><small>เพศชาย</small><strong>586</strong><em>คน · 50.43%</em></article><article class="stat-card"><small>เพศหญิง</small><strong>576</strong><em>คน · 49.57%</em></article><article class="stat-card"><small>ครัวเรือน</small><strong>424</strong><em>ครัวเรือน</em></article></div>
+  <div class="content-grid"><article class="panel"><div class="panel-head"><div><div class="eyebrow">POPULATION STRUCTURE</div><h2>สัดส่วนประชากรตามเพศ</h2></div><span class="pill">พ.ศ. 2569</span></div><div class="bar-row"><div class="bar-label"><span>ชาย</span><b>586 คน</b></div><div class="bar-track"><span style="width:50.43%"></span></div><small>50.43%</small></div><div class="bar-row"><div class="bar-label"><span>หญิง</span><b>576 คน</b></div><div class="bar-track female"><span style="width:49.57%"></span></div><small>49.57%</small></div><p class="panel-note">จำนวนประชากรชายและหญิงมีสัดส่วนใกล้เคียงกัน</p></article>
+  <article class="panel"><div class="panel-head"><div><div class="eyebrow">NATIONALITY</div><h2>จำแนกตามสัญชาติ</h2></div></div><div class="donut-wrap"><div class="donut"><div><b>1,162</b><small>คน</small></div></div><div class="legend"><p><i class="dot green"></i><span>สัญชาติไทย</span><b>593</b><small>51.03%</small></p><p><i class="dot gold"></i><span>ไม่ใช่สัญชาติไทย</span><b>569</b><small>48.97%</small></p></div></div></article></div>
+  <div class="notice-card"><b>ข้อสังเกตจากข้อมูล</b><p>ประชากรที่ไม่ใช่สัญชาติไทยมีสัดส่วนใกล้เคียงกับประชากรสัญชาติไทย สะท้อนความหลากหลายของประชากรในพื้นที่ ซึ่งควรคำนึงถึงการเข้าถึงบริการและการสื่อสารข้อมูลของชุมชนอย่างทั่วถึง</p></div>
+  <p class="source-note">ที่มา: สถิติทางการทะเบียน กรมการปกครอง พ.ศ. 2569 ตามข้อมูลใน E-book บ้านหัวนา</p>
+</section>
 
-                <button class="menu-item" data-page="social">
-                    🎭 <span>วัฒนธรรมและชาติพันธุ์</span>
-                </button>
+<section class="page" id="economy">
+ <div class="page-hero"><div class="eyebrow">LOCAL ECONOMY • AGRICULTURE • ENTERPRISE</div><h1>เศรษฐกิจและอาชีพ</h1><p>เกษตรกรรมเป็นฐานสำคัญของการดำรงชีพ และเป็นจุดเชื่อมโยงของกิจกรรมเศรษฐกิจในชุมชน</p></div>
+ <div class="wide-photo"><img src="assets/IMG_7605.jpeg" alt="พื้นที่เกษตรและภูมิทัศน์ชุมชน"><span>AGRICULTURE IS PART OF COMMUNITY LIFE</span></div>
+ <div class="section-heading"><div><div class="eyebrow">01 / MAIN LIVELIHOODS</div><h2>อาชีพและพืชเศรษฐกิจ</h2></div><p>การผลิตทางการเกษตรเป็นอาชีพหลัก<br>ควบคู่กับอาชีพเสริมและงานรับจ้าง</p></div>
+ <div class="crop-grid"><div class="crop-card"><span>01</span><b>ลิ้นจี่</b><small>พืชเศรษฐกิจสำคัญ</small></div><div class="crop-card"><span>02</span><b>ส้ม</b><small>ปลูกบริเวณเชิงเขา</small></div><div class="crop-card"><span>03</span><b>กาแฟ</b><small>ปลูกแซมในสวนลิ้นจี่</small></div><div class="crop-card"><span>04</span><b>อะโวคาโด</b><small>พืชที่ชุมชนสนใจ</small></div><div class="crop-card"><span>05</span><b>เงาะและทุเรียน</b><small>ผลไม้ในพื้นที่</small></div><div class="crop-card"><span>06</span><b>หอมหัวใหญ่</b><small>พืชเกษตรสำคัญ</small></div><div class="crop-card"><span>07</span><b>ข้าวโพด</b><small>พืชไร่</small></div><div class="crop-card"><span>08</span><b>มะนาวและพริกไทย</b><small>พืชหลากหลายชนิด</small></div></div>
+ <div class="content-grid"><article class="panel"><div class="eyebrow">COMMUNITY ENTERPRISE</div><h2>วิสาหกิจชุมชนอุ้มฮุ่ม</h2><p>มีบทบาทส่งเสริมเกษตรอินทรีย์ การทำนาแบบดั้งเดิม การเลี้ยงผึ้ง และการแปรรูปผลผลิตท้องถิ่น เพื่อเพิ่มมูลค่าและสร้างช่องทางรายได้ให้ชุมชน</p><div class="tag-list"><span>เกษตรอินทรีย์</span><span>เลี้ยงผึ้ง</span><span>แปรรูปผลผลิต</span><span>ตลาดชุมชน</span></div></article><article class="panel"><div class="eyebrow">VALUE ADDED PRODUCTS</div><h2>ตัวอย่างผลิตภัณฑ์ชุมชน</h2><ul class="check-list"><li>น้ำส้มสายชูลิ้นจี่</li><li>ลำไยอบแห้งและผลิตภัณฑ์แปรรูป</li><li>ข้าวกล้องอินทรีย์</li><li>พริกไทยดำอินทรีย์</li><li>ขนมปังอินทรีย์</li></ul></article></div>
+ <div class="notice-card"><b>ประเด็นท้าทายทางเศรษฐกิจ</b><p>ต้นทุนปุ๋ยและสารเคมีสูง ราคาผลผลิตผันผวน และการจำหน่ายผลผลิตสดยังพึ่งพาพ่อค้าคนกลางในบางส่วน การรวมกลุ่มจัดซื้อปัจจัยการผลิตและการแปรรูปจึงเป็นแนวทางที่ช่วยลดต้นทุนและเพิ่มมูลค่าผลผลิต</p></div>
+</section>
 
-                <button class="menu-item" data-page="disaster">
-                    🌿 <span>ทรัพยากรธรรมชาติและสิ่งแวดล้อม</span>
-                </button>
-                <button class="menu-item" data-page="map">🗺️ <span>แผนที่ชุมชน</span></button>
-                <button class="menu-item" data-page="analysis">📊 <span>ผลการวิเคราะห์ GIS</span></button>
-                <button class="menu-item" data-page="gallery">🖼️ <span>คลังข้อมูล</span></button>
-                <button class="menu-item" data-page="about">ℹ️ <span>เกี่ยวกับโครงการ</span></button>
-            </nav>
-            <div class="sidebar-login">
-                <button type="button" id="open-login" class="login-button" onclick="openLogin()">
-                    🔐 เข้าสู่ระบบจัดการข้อมูล
-                </button>
-            </div>
-            <div class="sidebar-footer">โครงการศึกษาข้อมูลชุมชน<br>บ้านหัวนา อำเภอฝาง</div>
-        </aside>
+<section class="page" id="life">
+ <div class="page-hero"><div class="eyebrow">COMMUNITY • EVERYDAY LIFE • COOPERATION</div><h1>สังคมและวิถีชีวิต</h1><p>ความสัมพันธ์ของผู้คน การช่วยเหลือเกื้อกูล และการรวมกลุ่มเป็นส่วนหนึ่งของการดำรงชีวิต</p></div>
+ <div class="story-layout"><img src="assets/IMG_7611.jpeg" alt="บรรยากาศวิถีชีวิตในชุมชน"><div><div class="eyebrow">LIVING TOGETHER</div><h2>ชุมชนที่เติบโตจากความร่วมมือ</h2><p>วิถีชีวิตของบ้านหัวนาผูกพันกับการเกษตรและทรัพยากรในพื้นที่ ขณะเดียวกันความสัมพันธ์ระหว่างครัวเรือนและการช่วยเหลือกันยังเป็นกลไกสำคัญในการรับมือกับต้นทุนและความเปลี่ยนแปลง</p><p>การรวมกลุ่มจัดซื้อปุ๋ยและสารกำจัดศัตรูพืชช่วยให้สมาชิกมีโอกาสลดต้นทุนการผลิต รวมถึงการมีกองทุนและกลุ่มออมทรัพย์เพื่อสนับสนุนกิจกรรมและการดำเนินชีวิต</p></div></div>
+ <div class="section-heading"><div><div class="eyebrow">COMMUNITY NETWORK</div><h2>กลไกความร่วมมือในชุมชน</h2></div></div>
+ <div class="three-cards"><article class="info-card"><span>01</span><h3>กลุ่มออมทรัพย์และกองทุน</h3><p>เป็นแหล่งสนับสนุนทางการเงินและช่วยเสริมความมั่นคงในการดำเนินชีวิตของสมาชิก</p></article><article class="info-card"><span>02</span><h3>การรวมกลุ่มจัดซื้อ</h3><p>ร่วมกันจัดซื้อปัจจัยการผลิตทางการเกษตร เพื่อช่วยลดภาระต้นทุนของครัวเรือน</p></article><article class="info-card"><span>03</span><h3>กิจกรรมทางเศรษฐกิจร่วมกัน</h3><p>การเลี้ยงผึ้งและการแปรรูปผลผลิตเป็นตัวอย่างของการสร้างรายได้เสริมและใช้ทรัพยากรในพื้นที่</p></article></div>
+</section>
 
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <p class="breadcrumb">หน้าแรก / <span id="breadcrumb">ภาพรวม</span></p>
-                    <h3 id="page-heading">ยินดีต้อนรับสู่บ้านหัวนา</h3>
-                </div>
-                <div class="topbar-right">
-                    <span id="session-status">โหมดผู้เข้าชม</span>
-                    <button id="logout-button" class="logout-button" hidden>ออกจากระบบ</button>
-                </div>
-            </header>
+<section class="page" id="culture">
+ <div class="page-hero"><div class="eyebrow">IDENTITY • ETHNICITY • TRADITION</div><h1>วัฒนธรรมและชาติพันธุ์</h1><p>ความหลากหลายทางชาติพันธุ์และประเพณีเป็นส่วนหนึ่งของอัตลักษณ์บ้านหัวนา</p></div>
+ <div class="culture-hero"><img src="assets/IMG_7615.jpeg" alt="สมาชิกชุมชนในชุดแต่งกายพื้นถิ่น"><div><div class="eyebrow light">CULTURAL HERITAGE</div><h2>รากทางวัฒนธรรม<br>ที่สืบทอดผ่านผู้คน</h2><p>ประวัติการตั้งถิ่นฐานของชุมชนมีความเชื่อมโยงกับกลุ่มชาติพันธุ์ดาราอั้งและไทใหญ่ ซึ่งเป็นส่วนหนึ่งของความหลากหลายทางสังคมและวัฒนธรรมในพื้นที่</p></div></div>
+ <div class="section-heading"><div><div class="eyebrow">LOCAL TRADITIONS</div><h2>ประเพณีและกิจกรรมทางศาสนา</h2></div></div>
+ <div class="tradition-grid"><div>เข้าพรรษา</div><div>ออกพรรษา</div><div>ตานก๋วยสลาก</div><div>ทอดกฐิน</div><div>รดน้ำดำหัวผู้สูงอายุ</div><div>กิจกรรมวันสงกรานต์</div></div>
+ <p class="panel-note">กิจกรรมทางศาสนาและประเพณีท้องถิ่นเป็นพื้นที่ของการพบปะ สร้างความสัมพันธ์ และสืบทอดความทรงจำร่วมของคนในชุมชน</p>
+</section>
 
-            <section id="field-tools" class="field-tools" hidden>
-                <div class="field-tools-heading">
-                    <div>
-                        <h2>แบบบันทึกข้อมูลภาคสนาม</h2>
-                        <p>ข้อมูลจะถูกบันทึกลงฐานข้อมูลกลาง เพื่อให้ทีมงานใช้ร่วมกัน</p>
-                    </div>
-                    <span class="member-pill">โหมดจัดการข้อมูล</span>
-                </div>
-                <div class="bulk-import-panel">
-                    <div>
-                        <strong>นำเข้าข้อมูลพื้นฐานจาก E-book</strong>
-                        <p>เพิ่มเนื้อหาหลักเป็นชุดโดยไม่ลบหรือแก้ไขรายการเดิม ระบบจะข้ามหัวข้อที่มีอยู่แล้ว</p>
-                    </div>
-                    <button type="button" id="import-community-data" class="save-button">นำเข้าข้อมูลพื้นฐาน</button>
-                    <p id="bulk-import-message" role="status" aria-live="polite"></p>
-                </div>
+<section class="page" id="nature">
+ <div class="page-hero"><div class="eyebrow">LANDSCAPE • WATER • FOREST</div><h1>ทรัพยากรธรรมชาติและสิ่งแวดล้อม</h1><p>ภูมิประเทศที่ราบสลับเนินเขา ป่าไม้ และแหล่งน้ำ มีความสัมพันธ์โดยตรงกับการตั้งถิ่นฐานและการเกษตร</p></div>
+ <div class="nature-feature"><img src="assets/IMG_7608.jpeg" alt="ภูเขาและภูมิทัศน์บ้านหัวนา"><div><span class="eyebrow light">NATURAL LANDSCAPE</span><h2>ภูมิประเทศที่หลากหลาย</h2><p>พื้นที่โดยทั่วไปเป็นที่ราบสลับเนินเขา มีพื้นที่เกษตรกรรมและที่อยู่อาศัย โดยรอบเป็นภูเขาและป่าไม้ ลักษณะพื้นที่สูงและลาดชันมีผลต่อการใช้ประโยชน์ที่ดินและการจัดการทรัพยากร</p></div></div>
+ <div class="section-heading"><div><div class="eyebrow">WATER RESOURCES</div><h2>แหล่งน้ำสำคัญ</h2></div></div>
+ <div class="water-list"><article><span>01</span><div><h3>แม่น้ำมาว</h3><p>ลำน้ำสายหลักที่ไหลผ่านพื้นที่ตำบลม่อนปิ่นและเชื่อมต่อกับแม่น้ำฝาง</p></div></article><article><span>02</span><div><h3>ลำน้ำแม่เผอะ</h3><p>ลำน้ำสาขาที่ไหลผ่านบริเวณชุมชน มีบทบาทต่อการระบายน้ำและการใช้ประโยชน์ในพื้นที่</p></div></article><article><span>03</span><div><h3>อ่างเก็บน้ำและฝายโป่งฟราน</h3><p>แหล่งน้ำที่มีความสำคัญต่อการจัดการน้ำในพื้นที่</p></div></article></div>
+ <div class="content-grid"><article class="panel"><div class="eyebrow">SOIL & LAND</div><h2>ลักษณะดินและการใช้ประโยชน์</h2><p>ข้อมูลภาคสนามระบุว่าพื้นที่ส่วนใหญ่มีลักษณะดินดำ เหมาะกับการเพาะปลูกพืชบางชนิด เช่น หอมหัวใหญ่และส้ม อย่างไรก็ตามพื้นที่ลาดชันมีความเสี่ยงต่อการชะล้างหน้าดินในช่วงฤดูฝน</p></article><article class="panel"><div class="eyebrow">ENVIRONMENTAL CHALLENGES</div><h2>ข้อจำกัดที่พบ</h2><ul class="check-list"><li>ปริมาณน้ำในลำน้ำแม่เผอะไม่สม่ำเสมอในฤดูแล้ง</li><li>ถนนบางส่วนเสียหายจากฝนและดินสไลด์</li><li>บางพื้นที่มีข้อจำกัดด้านสาธารณูปโภค</li><li>พื้นที่ลาดชันอาจเกิดการชะล้างหน้าดิน</li></ul></article></div>
+</section>
 
-                <form id="record-form" class="record-form">
-                    <div class="form-grid">
-                        <label>หมวดข้อมูล
-                            <select id="record-category" required>
-                                <option value="community">ประชากรและกลุ่มประชากรเฉพาะ</option>
-                                <option value="economy">เศรษฐกิจและอาชีพ</option>
-                                <option value="population">สังคมและวิถีชีวิต</option>
-                                <option value="social">วัฒนธรรมและชาติพันธุ์</option>
-                                <option value="disaster">ทรัพยากรธรรมชาติและสิ่งแวดล้อม</option>
-                                <option value="analysis">ผลการวิเคราะห์ GIS</option>
-                                <option value="gallery">คลังข้อมูล</option>
-                                <option value="about">เกี่ยวกับโครงการ</option>
-                            </select>
-                        </label>
-                        <label>ชื่อหัวข้อ / ชื่อรายการ
-                            <input id="record-title" type="text" placeholder="เช่น ประวัติหมู่บ้าน / จุดรวมกลุ่มชุมชน"
-                                required>
-                        </label>
+<section class="page" id="map">
+ <div class="page-hero"><div class="eyebrow">SPATIAL EXPLORATION</div><h1>แผนที่ชุมชนบ้านหัวนา</h1><p>ตำแหน่งพื้นที่ศึกษาและบริบทโดยรอบ ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</p></div>
+ <div class="map-panel"><div id="community-map" aria-label="แผนที่ตำแหน่งบ้านหัวนา"></div><div class="map-caption"><span class="map-pin"></span><div><b>บ้านหัวนา หมู่ที่ 6</b><small>19.9218° N, 99.1371° E · ตำแหน่งอ้างอิงพื้นที่ศึกษา</small></div><a href="https://www.google.com/maps?q=19.9218,99.1371" target="_blank" rel="noopener">เปิด Google Maps ↗</a></div></div>
+ <div class="notice-card"><b>หมายเหตุเกี่ยวกับแผนที่</b><p>หมุดแสดงตำแหน่งอ้างอิงของพื้นที่ศึกษา ไม่ใช่เส้นขอบเขตหมู่บ้านหรือแนวเขตที่ดินอย่างเป็นทางการ หากต้องการแสดงขอบเขต ถนน และแนวลำน้ำอย่างละเอียด จำเป็นต้องใช้ชั้นข้อมูล GIS ต้นฉบับที่ผ่านการตรวจสอบ</p></div>
+</section>
 
-                        <div class="full-width editor-field">
-                            <span class="editor-field-title">รายละเอียดข้อมูล</span>
-                            <div class="design-toolbar">
-                                <button type="button" id="add-text">＋ ข้อความ</button>
-                                <button type="button" id="add-shape">＋ กล่องสี</button>
-                                <button type="button" id="add-design-image">＋ รูปภาพ</button>
-                                <button type="button" id="clear-design">ลบทั้งหมด</button>
-                                <label class="design-control">ขนาดตัวอักษร
-                                    <input id="design-font-size" type="number" min="10" max="120" value="30">
-                                </label>
-                                <label class="design-control">สี
-                                    <input id="design-color" type="color" value="#26352c">
-                                </label>
-                                <label class="design-control">พื้นหลัง
-                                    <input id="design-background" type="color" value="#ffffff">
-                                </label>
-                                <button type="button" id="delete-design-item">ลบองค์ประกอบ</button>
-                            </div>
-                            <div class="design-workspace">
-                                <div id="design-stage" class="design-stage" aria-label="พื้นที่ออกแบบอิสระ"></div>
-                            </div>
-                            <p class="editor-help">คลิกองค์ประกอบเพื่อเลือก ลากเพื่อย้าย และลากมุมขวาล่างเพื่อปรับขนาด
-                            </p>
-                            <textarea id="record-description" rows="4" hidden></textarea>
-                        </div>
+<section class="page" id="gis">
+ <div class="page-hero"><div class="eyebrow">GEOGRAPHIC INFORMATION • SPATIAL ANALYSIS</div><h1>การวิเคราะห์เชิงพื้นที่</h1><p>แผนที่และข้อมูลภูมิศาสตร์ช่วยอธิบายรูปแบบพื้นที่และสนับสนุนการวางแผนชุมชน</p></div>
+ <div class="gis-intro"><div><div class="eyebrow">FROM DATA TO UNDERSTANDING</div><h2>มองเห็นความสัมพันธ์<br>ผ่านข้อมูลเชิงพื้นที่</h2><p>การจัดทำฐานข้อมูลเชิงพื้นที่ช่วยเชื่อมโยงตำแหน่ง แหล่งทรัพยากร และลักษณะภูมิประเทศเข้าด้วยกัน เพื่อให้เข้าใจบริบทของบ้านหัวนาอย่างเป็นระบบ</p></div><img src="assets/IMG_7612.jpeg" alt="ภาพข้อมูลและพื้นที่ชุมชน"></div>
+ <div class="three-cards"><article class="info-card"><span>01</span><h3>ข้อมูลที่ตั้งและขอบเขต</h3><p>ใช้แสดงตำแหน่งพื้นที่ศึกษาและความสัมพันธ์กับพื้นที่โดยรอบ</p><small class="status-label">ควรแนบแผนที่ขอบเขตฉบับตรวจสอบแล้ว</small></article><article class="info-card"><span>02</span><h3>ลักษณะภูมิประเทศ</h3><p>ข้อมูลระดับความสูงและความลาดชันช่วยอธิบายข้อจำกัดของพื้นที่</p><small class="status-label">ควรแนบแผนที่ DEM และ Slope</small></article><article class="info-card"><span>03</span><h3>ทรัพยากรน้ำและการใช้พื้นที่</h3><p>แสดงแนวลำน้ำ แหล่งน้ำ และความสัมพันธ์กับพื้นที่เกษตรกรรม</p><small class="status-label">ควรแนบชั้นข้อมูลลำน้ำและการใช้ที่ดิน</small></article></div>
+ <div class="notice-card"><b>สำหรับฉบับนำเสนอ</b><p>หน้านี้จัดโครงสร้างคำอธิบายไว้แล้ว แต่ยังไม่แสดงภาพแผนที่วิเคราะห์ เนื่องจากต้องใช้แผนที่ผลลัพธ์จริงจากงาน GIS เพื่อป้องกันการสร้างผลวิเคราะห์หรือขอบเขตพื้นที่ขึ้นมาเอง</p></div>
+</section>
 
-                        <div class="full-width image-upload-field">
-                            <label for="record-images">เพิ่มรูปภาพประกอบ (เลือกได้หลายภาพ)</label>
-                            <input id="record-images" type="file" accept="image/*" multiple>
-                            <p class="editor-help">รองรับ JPG, PNG และ WebP ขนาดไม่เกิน 10 MB ต่อภาพ</p>
-                            <div id="record-image-preview" class="record-image-preview"></div>
-                        </div>
+<section class="page" id="gallery">
+ <div class="page-hero"><div class="eyebrow">PHOTO JOURNAL</div><h1>คลังภาพชุมชน</h1><p>บันทึกภาพผู้คน วิถีชีวิต ภูมิทัศน์ และบรรยากาศของบ้านหัวนา</p></div>
+ <div class="gallery-grid">
+ <figure><img src="assets/IMG_7608.jpeg" alt="ภูมิทัศน์ชุมชน"><figcaption>ภูมิทัศน์และธรรมชาติ</figcaption></figure>
+ <figure><img src="assets/IMG_7615.jpeg" alt="ผู้คนในชุมชน"><figcaption>ผู้คนและวัฒนธรรม</figcaption></figure>
+ <figure><img src="assets/IMG_7611.jpeg" alt="วิถีชีวิต"><figcaption>วิถีชีวิตประจำวัน</figcaption></figure>
+ <figure><img src="assets/IMG_7605.jpeg" alt="พื้นที่ชุมชน"><figcaption>พื้นที่และการดำรงชีพ</figcaption></figure>
+ <figure><img src="assets/IMG_7606.jpeg" alt="ภูมิทัศน์"><figcaption>บรรยากาศพื้นที่ศึกษา</figcaption></figure>
+ <figure><img src="assets/IMG_7607.jpeg" alt="ชุมชน"><figcaption>เรื่องราวในชุมชน</figcaption></figure>
+ <figure><img src="assets/IMG_7609.jpeg" alt="กิจกรรมในชุมชน"><figcaption>กิจกรรมภาคสนาม</figcaption></figure>
+ <figure><img src="assets/IMG_7610.jpeg" alt="ภาพพื้นที่"><figcaption>มุมมองพื้นที่</figcaption></figure>
+ <figure><img src="assets/IMG_7612.jpeg" alt="ภาพข้อมูลชุมชน"><figcaption>ข้อมูลและการสำรวจ</figcaption></figure>
+ </div>
+</section>
 
-                        <label>สถานที่ / ชื่อจุด
-                            <input id="record-location" type="text" placeholder="เช่น ศาลาประชาคม">
-                        </label>
-                        <label>วันที่สำรวจ
-                            <input id="record-date" type="date">
-                        </label>
-                        <label>ละติจูด (Latitude)
-                            <input id="record-lat" type="number" step="any" placeholder="เช่น 19.XXXX">
-                        </label>
-                        <label>ลองจิจูด (Longitude)
-                            <input id="record-lng" type="number" step="any" placeholder="เช่น 99.XXXX">
-                        </label>
-                    </div>
+<section class="page" id="about">
+ <div class="page-hero"><div class="eyebrow">ABOUT THIS PROJECT</div><h1>เกี่ยวกับโครงการ</h1><p>ระบบฐานข้อมูลชุมชนเพื่อการวางแผนการดำรงชีพและการพัฒนา บ้านหัวนา</p></div>
+ <div class="about-card"><div class="eyebrow">PROJECT BACKGROUND</div><h2>รวบรวมข้อมูล เพื่อเข้าใจพื้นที่และสนับสนุนการพัฒนา</h2><p>โครงการนี้จัดทำขึ้นเพื่อรวบรวมข้อมูลพื้นฐานของชุมชนบ้านหัวนา ทั้งด้านกายภาพ สังคม เศรษฐกิจ อาชีพ และวิถีชีวิต รวมถึงนำเสนอข้อมูลเชิงพื้นที่ในรูปแบบแผนที่ เพื่อให้ผู้สนใจสามารถเรียนรู้บริบทของชุมชนได้อย่างเป็นระบบ</p><div class="about-meta"><div><small>พื้นที่ศึกษา</small><b>บ้านหัวนา หมู่ที่ 6</b></div><div><small>ตำบล</small><b>ม่อนปิ่น</b></div><div><small>อำเภอ / จังหวัด</small><b>ฝาง / เชียงใหม่</b></div></div></div>
+ <div class="section-heading"><div><div class="eyebrow">PROJECT OBJECTIVES</div><h2>วัตถุประสงค์</h2></div></div><div class="objective-list"><article><b>01</b><p>ศึกษารวบรวมข้อมูลพื้นฐานของชุมชน ทั้งด้านกายภาพ สังคม เศรษฐกิจ อาชีพ และวิถีชีวิตของประชาชน</p></article><article><b>02</b><p>นำเสนอข้อมูลเชิงพื้นที่ของชุมชนในรูปแบบแผนที่</p></article><article><b>03</b><p>เผยแพร่ข้อมูลและองค์ความรู้เกี่ยวกับชุมชน เพื่อการเรียนรู้และนำไปใช้ประโยชน์ในการวางแผนพัฒนาชุมชน</p></article></div>
+ <div class="notice-card"><b>แหล่งข้อมูล</b><p>เรียบเรียงจาก E-book “ระบบฐานข้อมูลชุมชนเพื่อการวางแผนการดำรงชีพและการพัฒนา บ้านหัวนา ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่” และข้อมูลสถิติที่ระบุไว้ในเอกสาร</p></div>
+</section>
 
-                    <label class="publish-check">
-                        <input id="record-published" type="checkbox">
-                        เผยแพร่ข้อมูลให้ผู้เข้าชมเว็บไซต์เห็น
-                    </label>
-                    <div class="form-actions">
-                        <button type="button" id="preview-record-button" class="preview-button">ดูตัวอย่าง</button>
-                        <button type="submit" class="save-button">บันทึกข้อมูล</button>
-                        <button type="reset" class="cancel-button">ล้างแบบฟอร์ม</button>
-                    </div>
-                    <p id="record-message" role="status"></p>
-                </form>
-            </section>
-
-            <section class="page active" id="home">
-                <div class="hero">
-                    <div class="hero-text">
-                        <p class="hero-small">COMMUNITY & GEOGRAPHIC INFORMATION</p>
-                        <h1>บ้านหัวนา</h1>
-                        <h2>ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</h2>
-                        <p>แหล่งรวบรวมข้อมูลชุมชน ภูมิศาสตร์ เศรษฐกิจ และวิถีชีวิต
-                            เพื่อการเรียนรู้และพัฒนาชุมชนอย่างยั่งยืน</p>
-                        <button class="primary-btn" data-goto="map">สำรวจแผนที่ชุมชน →</button>
-                        <button class="outline-btn" data-goto="community">รู้จักบ้านหัวนา</button>
-                    </div>
-                </div>
-
-                <section class="village-photo-section" aria-label="ภาพบรรยากาศบ้านหัวนา">
-                    <div class="photo-section-heading">
-                        <span class="eyebrow">LIFE • CULTURE • LANDSCAPE</span>
-                        <h2>เรื่องราวของบ้านหัวนา</h2>
-                        <p>ผู้คน ภูมิปัญญา และภูมิทัศน์ที่สะท้อนเอกลักษณ์ของชุมชน</p>
-                    </div>
-                    <div class="village-photo-grid">
-                        <figure class="village-photo village-photo-large">
-                            <img src="assets/IMG_7608.jpeg" alt="ทิวทัศน์หมู่บ้านบ้านหัวนาและภูเขาโดยรอบ"
-                                loading="lazy">
-                            <figcaption><strong>ภูมิทัศน์ชุมชน</strong><span>บ้านหัวนาท่ามกลางหุบเขา</span></figcaption>
-                        </figure>
-                        <figure class="village-photo">
-                            <img src="assets/IMG_7615.jpeg" alt="สมาชิกชุมชนในชุดแต่งกายพื้นถิ่น" loading="lazy">
-                            <figcaption><strong>ผู้คนและวัฒนธรรม</strong><span>อัตลักษณ์ที่สืบทอดในชุมชน</span>
-                            </figcaption>
-                        </figure>
-                        <figure class="village-photo">
-                            <img src="assets/IMG_7611.jpeg" alt="พื้นที่ประกอบอาหารและวิถีชีวิตในชุมชน" loading="lazy">
-                            <figcaption><strong>วิถีชีวิต</strong><span>ภูมิปัญญาในชีวิตประจำวัน</span></figcaption>
-                        </figure>
-                    </div>
-                </section>
-
-                <div class="section-heading">
-                    <h2>สำรวจข้อมูลชุมชน</h2>
-                    <p>เลือกหมวดหมู่ที่ต้องการศึกษา</p>
-                </div>
-
-                <div class="category-grid">
-                    <div class="category-card" data-goto="community">
-                        <div class="card-icon">🏡</div>
-                        <h3>ประชากรและกลุ่มประชากรเฉพาะ</h3>
-                        <p>โครงสร้างและลักษณะประชากรในชุมชน</p>
-                    </div>
-                    <div class="category-card" data-goto="economy">
-                        <div class="card-icon">🌱</div>
-                        <h3>เศรษฐกิจและอาชีพ</h3>
-                        <p>อาชีพและการดำรงชีพ</p>
-                    </div>
-                    <div class="category-card" data-goto="population">
-                        <div class="card-icon">👥</div>
-                        <h3>สังคมและวิถีชีวิต</h3>
-                        <p>รูปแบบการดำเนินชีวิตและความสัมพันธ์ในชุมชน</p>
-                    </div>
-                    <div class="category-card" data-goto="social">
-                        <div class="card-icon">🤝</div>
-                        <h3>วัฒนธรรมและชาติพันธุ์</h3>
-                        <p>อัตลักษณ์ ประเพณี และความหลากหลายทางวัฒนธรรม</p>
-                    </div>
-                    <div class="category-card" data-goto="disaster">
-                        <div class="card-icon">🛡️</div>
-                        <h3>ทรัพยากรธรรมชาติและสิ่งแวดล้อม</h3>
-                        <p>ภูมิทัศน์ แหล่งน้ำ ป่าไม้ และสิ่งแวดล้อม</p>
-                    </div>
-                    <div class="category-card" data-goto="map">
-                        <div class="card-icon">🗺️</div>
-                        <h3>แผนที่ชุมชน</h3>
-                        <p>สำรวจข้อมูลเชิงพื้นที่</p>
-                    </div>
-                </div>
-
-                <div class="notice">
-                    <h3>เกี่ยวกับเว็บไซต์</h3>
-                    <p>เว็บไซต์นี้จัดทำขึ้นเพื่อรวบรวมข้อมูลพื้นฐาน ข้อมูลเชิงพื้นที่ และข้อมูลด้านต่าง ๆ
-                        ของชุมชนบ้านหัวนา โดยข้อมูลจะได้รับการเพิ่มเติมจากการสำรวจภาคสนาม</p>
-                </div>
-            </section>
-
-            <section class="page" id="community">
-                <div class="content-card">
-                    <h2>ประชากรและกลุ่มประชากรเฉพาะ</h2>
-                    <p>รวบรวมข้อมูลจำนวนประชากร โครงสร้างประชากร และกลุ่มประชากรเฉพาะของบ้านหัวนา</p>
-                    <div class="records-list" data-record-list="community">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="economy">
-                <div class="content-card">
-                    <h2>เศรษฐกิจและอาชีพ</h2>
-                    <p>ข้อมูลอาชีพ พืชเศรษฐกิจ ผลผลิต ต้นทุน และช่องทางการตลาด</p>
-                    <div class="records-list" data-record-list="economy">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="population">
-                <div class="content-card">
-                    <h2>สังคมและวิถีชีวิต</h2>
-                    <p>ข้อมูลการดำเนินชีวิต ความสัมพันธ์ทางสังคม และกิจกรรมของคนในชุมชน</p>
-                    <div class="records-list" data-record-list="population">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="social">
-                <div class="content-card">
-                    <h2>วัฒนธรรมและชาติพันธุ์</h2>
-                    <p>ข้อมูลอัตลักษณ์ ประเพณี ภาษา ความเชื่อ และวิถีวัฒนธรรมของกลุ่มชาติพันธุ์</p>
-                    <div class="records-list" data-record-list="social">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="disaster">
-                <div class="content-card">
-                    <h2>ทรัพยากรธรรมชาติและสิ่งแวดล้อม</h2>
-                    <p>ข้อมูลภูมิประเทศ ป่าไม้ แหล่งน้ำ การใช้ประโยชน์ที่ดิน และสภาพแวดล้อมของชุมชน</p>
-                    <div class="records-list" data-record-list="disaster">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="map">
-                <div class="content-card">
-                    <h2>แผนที่ชุมชน</h2>
-                    <p>ระบบแผนที่สำหรับแสดงข้อมูลเชิงพื้นที่ของบ้านหัวนา</p>
-                    <div id="community-map" class="community-map"></div>
-                    <div id="map-record-list" class="records-list"></div>
-                </div>
-            </section>
-            <section class="page" id="analysis">
-                <div class="content-card">
-                    <h2>ผลการวิเคราะห์ GIS</h2>
-                    <p>นำเสนอผลการวิเคราะห์เชิงพื้นที่และแผนที่เฉพาะเรื่อง</p>
-                    <div class="records-list" data-record-list="analysis">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="gallery">
-                <div class="content-card">
-                    <h2>คลังข้อมูล</h2>
-                    <p>รวบรวมภาพถ่ายภาคสนาม เอกสาร และรายงานโครงการ</p>
-                    <div class="records-list" data-record-list="gallery">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="about">
-                <div class="content-card">
-                    <h2>เกี่ยวกับโครงการ</h2>
-                    <p>การศึกษาข้อมูลชุมชนและภูมิศาสตร์ บ้านหัวนา</p>
-                    <div class="records-list" data-record-list="about">
-                        <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
-                    </div>
-                </div>
-            </section>
-
-            <footer>
-                <p>บ้านหัวนา | ระบบข้อมูลชุมชนและภูมิศาสตร์</p>
-                <p>ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</p>
-            </footer>
-        </main>
-    </div>
-
-    <div id="record-preview-panel" class="preview-panel" hidden>
-        <div class="preview-card">
-            <button type="button" id="close-record-preview" class="preview-close">ปิด</button>
-            <p class="preview-eyebrow">ตัวอย่างบทความ</p>
-            <h2 id="preview-title"></h2>
-            <div id="preview-content" class="preview-content"></div>
-            <div id="preview-gallery" class="preview-gallery"></div>
-        </div>
-    </div>
-
-    <div id="auth-panel" class="auth-panel" hidden>
-        <div class="auth-card">
-            <h2>เข้าสู่ระบบบ้านหัวนา</h2>
-            <p>สำหรับผู้มีรหัสผ่านจัดการข้อมูลชุมชน</p>
-            <form id="login-form">
-                <label for="login-password">รหัสผ่านกลาง</label>
-                <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"
-                    required>
-                <button type="submit">เข้าสู่โหมดจัดการข้อมูล</button>
-                <p id="login-message" role="status"></p>
-            </form>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="supabase-config.js"></script>
-    <script src="script.js"></script>
-</body>
-
-</html>
+<footer class="footer"><div class="footer-brand">บ้านหัวนา<span>.</span></div><p>COMMUNITY ATLAS · MON PIN · FANG · CHIANG MAI</p><small>ระบบข้อมูลชุมชนเพื่อการเรียนรู้และการพัฒนา</small></footer>
+</main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body></html>
