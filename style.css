@@ -525,3 +525,94 @@ footer p { margin: 2px 0; font-size: 10px; }
     padding: 15px;
   }
 }
+
+
+/* =========================================
+   BAN HUA NA - PUBLISHED CONTENT FIX
+   แก้การ์ดแคบและ Canvas มี Scrollbar ซ้อน
+========================================= */
+
+/* 1. ถ้ามีข้อมูลเพียงรายการเดียว ให้เต็มความกว้าง */
+.records-list:has(> .record-card:only-child) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.records-list > .record-card {
+    min-width: 0;
+    width: 100%;
+}
+
+/* 2. ปรับ Canvas เฉพาะส่วนที่แสดงต่อผู้เข้าชม */
+.record-description .design-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* 3. เปลี่ยนองค์ประกอบจากตำแหน่งลอยเป็นเนื้อหาตามลำดับ */
+.record-description .design-item {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    cursor: default !important;
+}
+
+/* 4. ข้อความต้องแสดงครบ ไม่สร้าง Scrollbar ภายใน */
+.record-description .design-text {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.85;
+    cursor: default;
+}
+
+/* 5. รูปภาพใน Canvas */
+.record-description .design-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+/* 6. ซ่อนเครื่องมือสำหรับผู้แก้ไข */
+.record-description .resize-handle,
+.record-description .move-hint {
+    display: none !important;
+}
+
+/* 7. รองรับหน้าจอมือถือ */
+@media (max-width: 760px) {
+    .records-list {
+        grid-template-columns: 1fr !important;
+    }
+
+    .record-description .design-stage {
+        min-width: 0 !important;
+    }
+}
+
