@@ -62,6 +62,8 @@
       @media(max-width:420px){#community .demo-kpis{gap:9px}#community .demo-kpi{padding:15px}#community .demo-kpi strong{font-size:27px}#community .demo-nationality{align-items:flex-start;flex-direction:column}#community .demo-legend{width:100%}}
     </style>
 
+    <meta name="theme-color" content="#173f31">
+    <meta name="description" content="ฐานข้อมูลชุมชนบ้านหัวนา หมู่ที่ 6 ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่ รวบรวมข้อมูลประชากร เศรษฐกิจ วัฒนธรรม ทรัพยากร และแผนที่ภูมิศาสตร์">
 </head>
 
 <body>
@@ -408,6 +410,10 @@
                     <p>ระบบแผนที่สำหรับแสดงข้อมูลเชิงพื้นที่ของบ้านหัวนา</p>
                     <div id="community-map" class="community-map"></div>
                     <div class="map-caption"><strong>ตำแหน่งอ้างอิงชุมชนบ้านหัวนา</strong><span>พิกัดประมาณ 19.9218° N, 99.1371° E · หมู่ที่ 6 ตำบลม่อนปิ่น อำเภอฝาง จังหวัดเชียงใหม่</span></div>
+                    <div class="map-context-grid">
+                        <figure><img src="assets/map-village-boundary.webp" alt="แผนที่ขอบเขตหมู่บ้านบ้านหัวนา" loading="lazy"><figcaption><strong>ขอบเขตหมู่บ้าน</strong><span>แสดงแนวขอบเขตพื้นที่ศึกษา</span></figcaption></figure>
+                        <figure><img src="assets/map-village-roads.webp" alt="แผนที่ถนนและจุดสำคัญในชุมชน" loading="lazy"><figcaption><strong>เส้นทางและจุดสำคัญ</strong><span>แสดงโครงข่ายถนนและตำแหน่งสำคัญ</span></figcaption></figure>
+                    </div>
                     <div id="map-record-list" class="records-list"></div>
                 </div>
             </section>
@@ -417,6 +423,16 @@
                     <p>นำเสนอผลการวิเคราะห์เชิงพื้นที่และแผนที่เฉพาะเรื่อง</p>
                     <div class="analysis-intro"><span class="eyebrow">GEOGRAPHIC INFORMATION SYSTEM</span><h3>การวิเคราะห์เชิงพื้นที่เพื่อทำความเข้าใจชุมชน</h3><p>ส่วนนี้ใช้เผยแพร่แผนที่และผลการวิเคราะห์ GIS ที่จัดทำจากข้อมูลภาคสนามและข้อมูลเชิงพื้นที่ของบ้านหัวนา โดยควรแสดงแผนที่พร้อมคำอธิบาย วิธีการ และแหล่งข้อมูลกำกับทุกชิ้น</p></div>
                     <div class="analysis-guide"><div><b>01</b><strong>แผนที่ฐาน</strong><span>ขอบเขตชุมชน เส้นทาง และตำแหน่งสำคัญ</span></div><div><b>02</b><strong>ลักษณะภูมิประเทศ</strong><span>ระดับความสูง ความลาดชัน และภูมิทัศน์</span></div><div><b>03</b><strong>ทรัพยากรและข้อจำกัด</strong><span>แหล่งน้ำ พื้นที่เกษตร และประเด็นด้านสิ่งแวดล้อม</span></div></div>
+                    <div class="analysis-map-grid">
+                        <figure class="analysis-map-card"><img src="assets/map-village-boundary.webp" alt="แผนที่แสดงขอบเขตหมู่บ้านบ้านหัวนา" loading="lazy"><figcaption><span>MAP 01</span><h4>ขอบเขตหมู่บ้านบ้านหัวนา</h4><p>แสดงแนวเขตพื้นที่ศึกษาและบริบทพื้นที่โดยรอบ ใช้เป็นแผนที่ฐานสำหรับการวิเคราะห์เชิงพื้นที่</p></figcaption></figure>
+                        <figure class="analysis-map-card"><img src="assets/map-village-roads.webp" alt="แผนที่แสดงถนนและตำแหน่งสำคัญ" loading="lazy"><figcaption><span>MAP 02</span><h4>โครงข่ายถนนและจุดสำคัญ</h4><p>แสดงแนวถนนสายหลักและสายย่อย รวมถึงตำแหน่งบ่อน้ำและจุดสำคัญภายในหมู่บ้าน</p></figcaption></figure>
+                        <figure class="analysis-map-card"><img src="assets/map-contours.webp" alt="แผนที่เส้นชั้นความสูงและตำแหน่งอาคาร" loading="lazy"><figcaption><span>MAP 03</span><h4>เส้นชั้นความสูง</h4><p>แสดงความแตกต่างของระดับภูมิประเทศและตำแหน่งอาคารหรือสถานที่สำคัญในพื้นที่ศึกษา</p></figcaption></figure>
+                        <figure class="analysis-map-card"><img src="assets/map-slope.webp" alt="แผนที่ความลาดชันบ้านหัวนา" loading="lazy"><figcaption><span>MAP 04</span><h4>ความลาดชันของพื้นที่</h4><p>แสดงระดับความลาดชันที่แตกต่างกัน เพื่อประกอบการพิจารณาการใช้ประโยชน์ที่ดินและข้อจำกัดทางกายภาพ</p></figcaption></figure>
+                        <figure class="analysis-map-card"><img src="assets/map-contours-detail.webp" alt="แผนที่เส้นชั้นความสูงฉบับรายละเอียด" loading="lazy"><figcaption><span>MAP 05</span><h4>รายละเอียดภูมิประเทศ</h4><p>แสดงแนวเส้นชั้นความสูงเพิ่มเติมเพื่อให้เห็นลักษณะภูมิประเทศบริเวณชุมชนและพื้นที่สูงโดยรอบ</p></figcaption></figure>
+                    </div>
+                    <div class="analysis-map-grid analysis-map-grid-secondary">
+                        <figure class="analysis-map-card"><img src="assets/map-neighbor-villages.webp" alt="แผนผังหมู่บ้านใกล้เคียง" loading="lazy"><figcaption><span>MAP 06</span><h4>บริบทพื้นที่ใกล้เคียง</h4><p>แสดงตำแหน่งบ้านหัวนาและชุมชนที่อยู่โดยรอบ</p></figcaption></figure>
+                    </div>
                     <div class="records-list" data-record-list="analysis">
                         <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>
                     </div>
@@ -433,6 +449,15 @@
                         <figure><img src="assets/IMG_7605.jpeg" alt="พื้นที่เกษตรกรรม" loading="lazy"><figcaption>พื้นที่เกษตรกรรม</figcaption></figure>
                         <figure><img src="assets/IMG_7606.jpeg" alt="ผลผลิตทางการเกษตร" loading="lazy"><figcaption>ผลผลิตทางการเกษตร</figcaption></figure>
                         <figure><img src="assets/IMG_7610.jpeg" alt="กิจกรรมชุมชน" loading="lazy"><figcaption>กิจกรรมและวัฒนธรรม</figcaption></figure>
+                        <figure><img src="assets/water-reservoir.webp" alt="อ่างเก็บน้ำในชุมชน" loading="lazy"><figcaption>แหล่งน้ำในชุมชน</figcaption></figure>
+                        <figure><img src="assets/agriculture-fields.webp" alt="พื้นที่เกษตรกรรม" loading="lazy"><figcaption>พื้นที่เกษตรกรรม</figcaption></figure>
+                        <figure><img src="assets/village-sign.webp" alt="ป้ายบ้านหัวนา" loading="lazy"><figcaption>ป้ายบ้านหัวนา</figcaption></figure>
+                        <figure><img src="assets/school.webp" alt="โรงเรียนในชุมชน" loading="lazy"><figcaption>สถานศึกษาในพื้นที่</figcaption></figure>
+                        <figure><img src="assets/water-project-sign.webp" alt="ป้ายโครงการแหล่งน้ำ" loading="lazy"><figcaption>โครงการพัฒนาแหล่งน้ำ</figcaption></figure>
+                        <figure><img src="assets/village-entrance.webp" alt="ทางเข้าหมู่บ้าน" loading="lazy"><figcaption>ทางเข้าหมู่บ้าน</figcaption></figure>
+                        <figure><img src="assets/aumhum-homestay.webp" alt="วิสาหกิจชุมชนอุ้มฮุ่ม" loading="lazy"><figcaption>วิสาหกิจชุมชนอุ้มฮุ่ม</figcaption></figure>
+                        <figure><img src="assets/local-products.webp" alt="ผลิตภัณฑ์ชุมชน" loading="lazy"><figcaption>ผลิตภัณฑ์ชุมชน</figcaption></figure>
+                        <figure><img src="assets/agriculture-calendar.webp" alt="ปฏิทินกิจกรรมทางการเกษตร" loading="lazy"><figcaption>ปฏิทินกิจกรรมทางการเกษตร</figcaption></figure>
                     </div>
                     <div class="records-list" data-record-list="gallery">
                         <p class="empty-state">ยังไม่มีข้อมูลในหมวดนี้</p>

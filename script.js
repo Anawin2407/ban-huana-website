@@ -1026,7 +1026,7 @@ function initMap() {
 
   if (!element || communityMap || !window.L) return;
 
-  communityMap = L.map(element).setView([19.9, 99.2], 11);
+  communityMap = L.map(element).setView([19.9218, 99.1371], 14);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -1129,6 +1129,11 @@ loginForm?.addEventListener("submit", event => {
   event.preventDefault();
 
   const password = document.getElementById("login-password").value;
+
+  if (!window.supabaseClient) {
+    loginMessage.textContent = "ยังไม่ได้เชื่อมต่อฐานข้อมูล กรุณาตั้งค่า supabase-config.js ก่อนใช้งานระบบจัดการข้อมูล";
+    return;
+  }
 
   if (password !== SHARED_EDIT_PASSWORD) {
     loginMessage.textContent = "รหัสผ่านไม่ถูกต้อง";
@@ -1395,7 +1400,7 @@ designStage.addEventListener("click", function (event) {
 
 /* เปิดภาพประกอบและภาพในคลังภาพแบบขยาย โดยไม่รบกวนระบบแสดงภาพเดิม */
 document.addEventListener("click", (event) => {
-  const image = event.target.closest(".editorial-card img, .static-gallery img, .village-photo img");
+  const image = event.target.closest(".editorial-card img, .static-gallery img, .village-photo img, .analysis-map-card img, .map-context-grid img");
   if (!image) return;
   const overlay = document.createElement("div");
   overlay.className = "lightbox";
@@ -1406,4 +1411,19 @@ document.addEventListener("click", (event) => {
   overlay.append(close, enlarged);
   overlay.addEventListener("click", () => overlay.remove());
   document.body.appendChild(overlay);
+});
+
+
+/* เมนูสำหรับหน้าจอมือถือ */
+const mobileMenuButton = document.getElementById("menuToggle");
+const sidebarElement = document.querySelector(".sidebar");
+mobileMenuButton?.addEventListener("click", () => {
+  sidebarElement?.classList.toggle("open");
+});
+document.addEventListener("click", event => {
+  if (!sidebarElement || !mobileMenuButton) return;
+  if (window.innerWidth <= 760 && sidebarElement.classList.contains("open") &&
+      !sidebarElement.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+    sidebarElement.classList.remove("open");
+  }
 });
