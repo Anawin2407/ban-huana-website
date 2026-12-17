@@ -110,7 +110,7 @@
         </aside>
 
         <main class="main-content">
-            <header class="topbar">
+            <header class="topbar"><button type="button" id="menuToggle" class="mobile-menu-toggle" aria-label="เปิดเมนู">☰</button>
                 <div>
                     <p class="breadcrumb">หน้าแรก / <span id="breadcrumb">ภาพรวม</span></p>
                     <h3 id="page-heading">ยินดีต้อนรับสู่บ้านหัวนา</h3>
@@ -438,6 +438,7 @@
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script src="supabase-config.js"></script>
     <script src="script.js"></script>
+<script>document.getElementById("menuToggle")?.addEventListener("click",()=>document.querySelector(".sidebar")?.classList.toggle("open"));document.querySelectorAll(".menu-item,[data-goto]").forEach(el=>el.addEventListener("click",()=>document.querySelector(".sidebar")?.classList.remove("open")));</script>
 </body>
 
 </html>
