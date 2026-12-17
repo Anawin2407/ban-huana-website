@@ -351,3 +351,177 @@ footer p { margin: 2px 0; font-size: 10px; }
   .topbar-right { gap: 5px; }
   .record-images-grid { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* =========================================================
+   CONTENT PRESENTATION FIXES — December 2026
+   Keep the editor canvas scrollable; render saved canvas as
+   a responsive article without nested scrollbars.
+========================================================= */
+
+/* Let a single article use the full content width. */
+.records-list:not(:has(.record-card:nth-child(2))) .record-card {
+  grid-column: 1 / -1;
+}
+
+/* Saved Canva-style content: responsive presentation mode. */
+.record-card:has(.record-description .design-stage) {
+  grid-column: 1 / -1;
+}
+
+.record-description .design-stage {
+  position: relative !important;
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1000 / 620;
+  margin: 14px 0 4px;
+  overflow: hidden !important;
+  border: 1px solid #e6ece3 !important;
+  border-radius: 15px !important;
+  background: #fff;
+  isolation: isolate;
+}
+
+.record-description .design-stage .design-item {
+  min-width: 0;
+  min-height: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  cursor: default;
+  touch-action: auto;
+}
+
+.record-description .design-stage .design-text {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.35;
+  cursor: default;
+  user-select: text;
+}
+
+.record-description .design-stage .design-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.record-description .design-stage .shape-item {
+  border-radius: 10px;
+}
+
+.record-description .design-stage .resize-handle,
+.record-description .design-stage .move-hint {
+  display: none !important;
+}
+
+/* Article cards: balanced spacing and readable text. */
+.record-card {
+  min-height: 100%;
+}
+
+.record-description {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.record-description > .design-stage + * {
+  margin-top: 12px;
+}
+
+.record-images-grid img {
+  background: #eef2eb;
+}
+
+/* Improve single-item category pages and avoid awkward empty space. */
+.records-list {
+  align-items: start;
+}
+
+.records-list .record-card {
+  align-self: stretch;
+}
+
+#community .records-list .record-card,
+#population .records-list .record-card,
+#social .records-list .record-card {
+  max-width: 100%;
+}
+
+/* More deliberate visual hierarchy for all information pages. */
+.content-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(223,233,217,.22), transparent 260px),
+    var(--paper);
+}
+
+.content-card > p {
+  max-width: 780px;
+  line-height: 1.85;
+}
+
+.record-card h3 {
+  letter-spacing: -.01em;
+}
+
+.record-meta {
+  letter-spacing: .01em;
+}
+
+/* Make the homepage photo story feel like one editorial feature. */
+.village-photo-grid {
+  align-items: stretch;
+}
+
+.village-photo:not(.village-photo-large) {
+  min-height: 180px;
+}
+
+.notice {
+  position: relative;
+  overflow: hidden;
+}
+
+.notice::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #8da77d;
+}
+
+@media (max-width: 760px) {
+  .records-list:not(:has(.record-card:nth-child(2))) .record-card,
+  .record-card:has(.record-description .design-stage) {
+    grid-column: 1 / -1;
+  }
+
+  .record-description .design-stage {
+    border-radius: 11px !important;
+  }
+
+  .record-description {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .record-description .design-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .record-card:has(.record-description .design-stage) {
+    padding: 15px;
+  }
+}
